@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    {% if title %}
+    <title>{{title}}</title>
+    {% else %}
+    <title>no title</title>
+    {% endif %}
+</head>
+
+<body>
+    <h1>首頁</h1>
+    {% for s in song %}
+    <p><a href="/">{{s }}</a></p>
+    {% endfor %}
+</body>
+
+</html>

@@ -1,0 +1,30 @@
+body {
+    background-color: oklab(89.703% -0.15976 0.01796);
+}
+
+.fc-header-toolbar.fc-toolbar.fc-toolbar-ltr {
+
+    background-color: #20be4a;
+
+}
+
+.fc-timeGridWeek-view.fc-view.fc-timegrid {
+    background-color: #ffffff;
+}
+
+.fc-timeGridDay-view.fc-view.fc-timegrid {
+    background-color: #ffffff;
+}
+
+.fc-dayGridMonth-view.fc-view.fc-daygrid {
+    margin-top: 50px;
+    width: 900px;
+    /* 控制日曆寬度 */
+    margin: 0 auto;
+    /* 置中 */
+    height: 600px;
+    /* 設定固定高度 */
+    background-color: #ffffff;
+    border: #000000;
+    border-radius: 10px;
+}

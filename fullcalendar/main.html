@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang='en'>
+
+<head>
+  <meta charset='utf-8' />
+  <script src='C:\Users\brian\Desktop\網頁熱量計算\index.global.js'></script>
+  <link href='C:\Users\brian\Desktop\網頁熱量計算\main.css' rel='stylesheet' />
+  <script>
+
+    document.addEventListener('DOMContentLoaded', function () {
+      var calendarEl = document.getElementById('calendar');
+      var calendar = new FullCalendar.Calendar(calendarEl, {
+        initialView: 'dayGridMonth',
+        navLinks: true, //可以點擊日期
+        headerToolbar: {
+          left: 'prev,next today',
+          center: 'title',
+          right: 'dayGridMonth,timeGridWeek,timeGridDay'
+        },
+        dateClick: function (info) {
+          // 這是第二步：設計對話框
+          // 我們把 info.dateStr (被點擊的日期字串) 塞進提示文字中，讓使用者知道他在記錄哪天
+          var promptMessage = '請輸入 ' + info.dateStr + ' 的熱量紀錄 (kcal)：';
+
+          // 呼叫 prompt()，並把使用者輸入的結果(字串)存進一個叫做 calorieInput 的變數
+          var calorieInput = prompt(promptMessage);
+
+          // 您可以加上 console.log 來在瀏覽器開發者工具(F12)裡面檢查看看有沒有真的抓到數字
+          console.log('使用者輸入了：', calorieInput);
+
+          // 接下來我們需要檢查使用者是不是真的有輸入內容
+          // (因為如果使用者按了「取消」或什麼都沒輸入就按確定，calorieInput 分別會是 null 或空字串 '')
+          if (calorieInput) {
+            // ... 這邊就是我們準備進行「第三步：把數字畫到日曆上」的地方 ...
+            // 呼叫 addEvent 函數，並塞入一個大括號 {}，也就是一個物件
+            calendar.addEvent({
+
+              // 1. 標題：在方塊上要顯示的字，我們把使用者輸入的數字跟單位組裝起來
+              title: calorieInput + ' kcal',
+
+              // 2. 開始時間：行事曆需要知道這件事發生在哪天，剛好 info 裡面就有日期字串
+              start: info.dateStr,
+
+              // 3. 全天事件：這不是會議，沒有幾點到幾點，就是單一天的總結，所以設為 true
+              allDay: true
+            });
+          }
+        }
+
+      });
+      calendar.render();
+    });
+
+  </script>
+</head>
+
+<body>
+  <div id='calendar'></div>
+</body>
+
+</html>
